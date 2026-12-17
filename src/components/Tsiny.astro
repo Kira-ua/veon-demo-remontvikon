@@ -1,0 +1,94 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { priceRows, contacts, futureNote } from "../data/site";
+const fmt = (n: number) => n.toLocaleString("uk-UA").replace(/\s/g, " ");
+---
+<section id="tsiny" class="section section--tint tsiny" data-rec="U-R001,SEO-R002" aria-labelledby="tsiny-title">
+  <div class="container">
+    <div class="tsiny__grid">
+      <div class="tsiny__intro">
+        <h2 id="tsiny-title">Скільки коштує ремонт</h2>
+        <ol class="formula" aria-label="З чого складається сума">
+          <li class="formula__pane">
+            <span class="formula__name">Виїзд і діагностика</span>
+            <span class="formula__value price">від 500 грн</span>
+          </li>
+          <li class="formula__pane">
+            <span class="formula__name">Робота</span>
+            <span class="formula__value">за прайсом</span>
+          </li>
+          <li class="formula__pane">
+            <span class="formula__name">Матеріал</span>
+            <span class="formula__value">окремо</span>
+          </li>
+        </ol>
+        <p class="tsiny__note">За Київ, далі ніж 10 км, виїзд коштує від 550 грн.</p>
+        <div class="tsiny__actions">
+          <a class="btn btn--primary" href={contacts.phoneHref}><Icon name="phone" />Подзвонити</a>
+          <FutureLink note={futureNote} class="tsiny__more">Повний прайс</FutureLink>
+        </div>
+      </div>
+
+      <div class="ledger">
+        <table>
+          <caption class="visually-hidden">Ціни на часті роботи, гривень, від; без вартості матеріалу</caption>
+          <thead>
+            <tr><th scope="col">Робота</th><th scope="col">Од.</th><th scope="col" class="num">Від, грн</th></tr>
+          </thead>
+          <tbody>
+            {priceRows.map((r, i) => (
+              <tr data-reveal style={`--reveal-delay: ${i * 40}ms`}>
+                <th scope="row">{r.job}</th>
+                <td>{r.unit}</td>
+                <td class="num price">{fmt(r.price)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="ledger__foot">Ціни на роботу, без матеріалу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tsiny__grid { display: grid; gap: var(--space-7); }
+  .tsiny__intro { display: grid; gap: var(--space-5); align-content: start; }
+
+  .formula { display: grid; grid-template-columns: minmax(0, 1fr); border: var(--profile) solid var(--color-line); border-radius: var(--radius); counter-reset: none; }
+  .formula__pane { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-4) var(--space-5); }
+  .formula__pane + .formula__pane { border-top: var(--profile) solid var(--color-line); }
+  .formula__pane + .formula__pane::before {
+    content: "+"; position: absolute; left: var(--space-5); top: 0; transform: translateY(-50%);
+    width: var(--space-6); height: var(--space-6); display: grid; place-items: center;
+    background: var(--color-surface); border: var(--profile) solid var(--color-line); border-radius: var(--radius);
+    font-family: var(--font-display); font-weight: var(--fw-display-bold); line-height: 1;
+  }
+  .formula__pane:first-child { background: var(--color-accent); color: var(--color-accent-ink); }
+  .formula__name { font-weight: var(--fw-medium); }
+  .formula__value { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-3); line-height: var(--lh-tight); white-space: nowrap; }
+  .tsiny__note { color: var(--color-text-muted); }
+  .tsiny__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
+  .tsiny__actions :global(.tsiny__more) { font-weight: var(--fw-strong); min-height: var(--control-h); }
+
+  .ledger table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .ledger th, .ledger td { padding: var(--space-3) var(--space-2); text-align: left; border-bottom: 1px solid var(--color-line); vertical-align: baseline; }
+  .ledger th:first-child, .ledger td:first-child { padding-left: 0; }
+  .ledger th:last-child, .ledger td:last-child { padding-right: 0; }
+  .ledger thead th { font-size: var(--fs-6); font-weight: var(--fw-medium); color: var(--color-text-muted); border-bottom: var(--profile) solid var(--color-text); }
+  .ledger tbody th { font-weight: var(--fw-medium); }
+  .ledger tbody td:nth-child(2) { color: var(--color-text-muted); white-space: nowrap; }
+  .ledger .num { text-align: right; white-space: nowrap; }
+  .ledger tbody .num { font-size: var(--fs-4); }
+  .ledger__foot { margin-top: var(--space-3); font-size: var(--fs-6); color: var(--color-text-muted); }
+
+  @media (max-width: 767px) {
+    .ledger [data-reveal] { transition: none; }
+    :global(.js) .ledger [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  }
+  @media (min-width: 1024px) {
+    .tsiny__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-9); align-items: start; }
+    .ledger th, .ledger td { padding-block: var(--space-4); }
+  }
+</style>

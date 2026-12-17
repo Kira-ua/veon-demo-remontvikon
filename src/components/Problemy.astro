@@ -1,0 +1,199 @@
+---
+import WindowScheme from "./WindowScheme.astro";
+import Icon from "./Icon.astro";
+import { symptoms, contacts, type Part } from "../data/site";
+// position of each part on the 40 x 52 mini window (phones)
+const mini: Record<Part, string> = {
+  petli: "M5 9h3v6H5zM5 36h3v6H5z",
+  sklo: "M11 9h18v28H11z",
+  ruchka: "M30 20h3v10h-3z",
+  zapir: "M31 8h3v4h-3zM31 38h3v4h-3z",
+  ushchilnyuvach: "M9 7h22v2H9zM9 39h22v2H9zM9 7h2v34H9zM29 7h2v34h-2z",
+  pidvikonnya: "M1 46h38v5H1z",
+};
+---
+<section id="problemy" class="section problemy" data-rec="U-R003" aria-labelledby="problemy-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="problemy-title">Що сталося з вікном?</h2>
+      <p class="section__lead">Оберіть, що бачите. Покажемо, що зробить майстер і скільки це коштує.</p>
+    </div>
+
+    <div class="dx" data-active={symptoms[0].part}>
+      <div class="dx__scheme">
+        <WindowScheme label="Схема вікна, на якій підсвічена деталь обраної проблеми" />
+      </div>
+
+      <div class="dx__items">
+        {symptoms.map((s, i) => (
+          <div class="sym" id={s.id} data-part={s.part}>
+            <h3 class="sym__head">
+              <button type="button" class="sym__btn" id={`${s.id}-btn`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`${s.id}-body`}>
+                <svg class="sym__mini" viewBox="0 0 40 52" aria-hidden="true" focusable="false">
+                  <path class="sym__mini-frame" d="M3 3h34v40H3zM7 7h26v32H7z" />
+                  <path class="sym__mini-part" d={mini[s.part]} />
+                </svg>
+                <span class="sym__label">{s.label}</span>
+                <span class="sym__mark" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="sym__body" id={`${s.id}-body`} role="region" aria-labelledby={`${s.id}-btn`}>
+              <p class="sym__text">{s.text}</p>
+              <dl class="sym__prices">
+                {s.prices.map((p) => (
+                  <div class="sym__row"><dt>{p.label}</dt><dd class="price">{p.price}</dd></div>
+                ))}
+              </dl>
+              <div class="sym__actions">
+                <a class="btn btn--primary" href={contacts.phoneHref}><Icon name="phone" />Подзвонити</a>
+                <a class="btn" href={contacts.telegram} rel="noopener"><Icon name="telegram" />Фото в Telegram</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const dx = document.querySelector<HTMLElement>(".dx");
+  if (dx) {
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const items = [...dx.querySelectorAll<HTMLElement>(".sym")];
+    const btnOf = (it: HTMLElement) => it.querySelector<HTMLButtonElement>(".sym__btn")!;
+    const bodyOf = (it: HTMLElement) => it.querySelector<HTMLElement>(".sym__body")!;
+
+    const setOpen = (target: HTMLElement | null) => {
+      for (const it of items) {
+        const on = it === target;
+        btnOf(it).setAttribute("aria-expanded", String(on));
+        bodyOf(it).hidden = !on;
+      }
+      if (target) dx.dataset.active = target.dataset.part;
+    };
+    // initial state: first symptom open (the tabs-like layout needs one panel)
+    setOpen(items[0]);
+
+    for (const it of items) {
+      btnOf(it).addEventListener("click", () => {
+        const isOpen = btnOf(it).getAttribute("aria-expanded") === "true";
+        if (isOpen && !wide.matches) { setOpen(null); return; }
+        setOpen(it);
+      });
+    }
+
+    // links to a symptom (#s-…) from the hero schematic open it in place
+    const openFromHash = (id: string, smooth: boolean) => {
+      const it = items.find((x) => x.id === id);
+      if (!it) return false;
+      setOpen(it);
+      const anchor = wide.matches ? document.getElementById("problemy") : btnOf(it);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      anchor?.scrollIntoView({ behavior: smooth && !reduce ? "smooth" : "auto", block: "start" });
+      btnOf(it).focus({ preventScroll: true });
+      return true;
+    };
+    document.addEventListener("click", (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#s-"]');
+      if (!a) return;
+      const id = a.getAttribute("href")!.slice(1);
+      if (openFromHash(id, true)) { e.preventDefault(); history.replaceState(null, "", `#${id}`); }
+    });
+    if (location.hash.startsWith("#s-")) openFromHash(location.hash.slice(1), false);
+    wide.addEventListener("change", () => {
+      const open = items.find((it) => btnOf(it).getAttribute("aria-expanded") === "true");
+      if (wide.matches && !open) setOpen(items[0]);
+    });
+  }
+</script>
+
+<style>
+  .dx { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .dx__scheme { display: none; }
+
+  .dx__items { border-top: var(--profile) solid var(--color-line); }
+  .sym { border-bottom: 1px solid var(--color-line); }
+  .sym__head { font-size: var(--fs-5); }
+  .sym__btn {
+    display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: var(--control-h-lg);
+    padding: var(--space-3) 0; border: 0; background: transparent; text-align: left; cursor: pointer;
+    font-family: var(--font-body); font-weight: var(--fw-strong); line-height: 1.3;
+  }
+  .sym__btn:active { color: var(--color-text-muted); }
+  .sym__label { flex: 1; min-width: 0; }
+  .sym__mini { width: 2.5rem; flex: none; }
+  .sym__mini-frame { fill: none; stroke: var(--color-line); stroke-width: 1.5; }
+  .sym__mini-part { fill: var(--color-accent); stroke: var(--color-text); stroke-width: 1; }
+  .sym__mark { position: relative; width: var(--space-4); height: var(--space-4); flex: none; }
+  .sym__mark::before, .sym__mark::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: var(--color-text); transition: transform var(--dur-fast) var(--ease-out); }
+  .sym__mark::after { transform: rotate(90deg); }
+  .sym__btn[aria-expanded="true"] .sym__mark::after { transform: rotate(0deg); }
+
+  .sym__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: 0 0 var(--space-5) calc(2.5rem + var(--space-4)); }
+  .sym__text { max-width: 52ch; }
+  .sym__prices { display: grid; gap: var(--space-2); }
+  .sym__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px dashed var(--color-line); }
+  .sym__row dt { color: var(--color-text-muted); }
+  .sym__row dd { margin: 0; font-size: var(--fs-4); }
+  .sym__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+  :global(.js) .sym__body[hidden] { display: none; }
+  :global(.js) .sym__body:not([hidden]) { animation: sym-in var(--dur-mid) var(--ease-out); }
+
+  /* light the part of the open or hovered symptom */
+  .dx[data-active="petli"] :global([data-part="petli"] .hl),
+  .dx[data-active="sklo"] :global([data-part="sklo"] .hl),
+  .dx[data-active="ruchka"] :global([data-part="ruchka"] .hl),
+  .dx[data-active="zapir"] :global([data-part="zapir"] .hl),
+  .dx[data-active="ushchilnyuvach"] :global([data-part="ushchilnyuvach"] .hl),
+  .dx[data-active="pidvikonnya"] :global([data-part="pidvikonnya"] .hl) { opacity: 1; }
+
+  @media (max-width: 399px) {
+    .sym__body { padding-left: 0; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .dx__scheme { display: block; max-width: 16rem; }
+    .dx { grid-template-columns: 16rem minmax(0, 1fr); align-items: start; }
+    .sym__mini { display: none; }
+    .sym__body { padding-left: 0; }
+  }
+
+  @media (min-width: 1024px) {
+    .dx { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-7); align-items: start; }
+    .dx__scheme { display: block; padding-top: var(--space-2); }
+    .sym__mini { display: none; }
+    .sym__mark { display: none; }
+    :global(.js) .dx__items {
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-auto-rows: auto;
+      border: var(--profile) solid var(--color-line); border-radius: var(--radius); background: var(--color-surface);
+    }
+    :global(.js) .sym { display: contents; }
+    :global(.js) .sym__head { grid-column: 1; border-bottom: 1px solid var(--color-line); }
+    :global(.js) .sym:last-child .sym__head { border-bottom: 0; }
+    :global(.js) .sym__btn { min-height: var(--control-h-lg); padding: var(--space-2) var(--space-5); gap: var(--space-3); }
+    :global(.js) .sym__btn::before { content: ""; width: var(--space-3); height: var(--space-3); flex: none; border: var(--profile) solid var(--color-text); }
+    :global(.js) .sym__btn[aria-expanded="true"] { background: var(--color-bg); }
+    :global(.js) .sym__btn[aria-expanded="true"]::before { background: var(--color-accent); }
+    :global(.js) .sym__btn:hover .sym__label { text-decoration: underline; text-underline-offset: 0.25em; }
+    :global(.js) .sym__body {
+      grid-column: 2; grid-row: 1 / span 8; align-content: start;
+      padding: var(--space-6); border-left: var(--profile) solid var(--color-line); background: var(--color-bg);
+    }
+    :global(.js) .sym__body:not([hidden]) { animation-name: sym-in-wide; }
+    .sym__text { font-size: var(--fs-4); }
+    .dx:has(.sym[data-part="petli"] .sym__btn:hover) :global([data-part="petli"] .hl),
+    .dx:has(.sym[data-part="sklo"] .sym__btn:hover) :global([data-part="sklo"] .hl),
+    .dx:has(.sym[data-part="ruchka"] .sym__btn:hover) :global([data-part="ruchka"] .hl),
+    .dx:has(.sym[data-part="zapir"] .sym__btn:hover) :global([data-part="zapir"] .hl),
+    .dx:has(.sym[data-part="ushchilnyuvach"] .sym__btn:hover) :global([data-part="ushchilnyuvach"] .hl),
+    .dx:has(.sym[data-part="pidvikonnya"] .sym__btn:hover) :global([data-part="pidvikonnya"] .hl) { opacity: 1; }
+  }
+
+  @keyframes sym-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sym-in-wide { from { opacity: 0; transform: translateY(var(--space-2)); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .sym__body:not([hidden]) { animation: none; }
+    .sym__mark::before, .sym__mark::after { transition: none; }
+  }
+</style>

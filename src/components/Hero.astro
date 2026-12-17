@@ -1,0 +1,182 @@
+---
+import Icon from "./Icon.astro";
+import WindowScheme from "./WindowScheme.astro";
+import { contacts, callouts } from "../data/site";
+const left = callouts.slice(0, 2);
+const right = callouts.slice(2);
+---
+<section id="hero" class="hero" data-rec="U-R001,U-R005,U-R006,U-R008,U-R009,SEO-R002" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="facade">
+      <div class="facade__transom">
+        <h1 id="hero-title">Ремонт і регулювання пластикових вікон та дверей у Києві</h1>
+      </div>
+
+      <div class="facade__sashes">
+        <div class="facade__sash facade__sash--offer">
+          <p class="offer" data-rec="U-R001,G-R001,MA-R004">Виїзд і діагностика по Києву<br /><strong class="offer__price price">від 500 грн</strong><br /><span class="offer__note">далі робота за прайсом</span></p>
+
+          <div class="actions" data-rec="U-R005">
+            <a class="btn btn--primary actions__call" href={contacts.phoneHref}>
+              <Icon name="phone" />Подзвонити<span class="actions__num">{contacts.phoneDisplay}</span>
+            </a>
+            <div class="actions__msg">
+              <a class="btn" href={contacts.telegram} rel="noopener"><Icon name="telegram" />Telegram</a>
+              <a class="btn" href={contacts.viber}><Icon name="viber" />Viber</a>
+            </div>
+            <p class="actions__hint">Для повідомлень окремий номер: <span class="nowrap">{contacts.messengerDisplay}</span></p>
+          </div>
+
+          <ul class="terms" data-rec="U-R008">
+            <li>Виїзд у день звернення</li>
+            <li>Працюємо {contacts.hours}</li>
+            <li>Без передоплат, гарантія до 2 років</li>
+          </ul>
+        </div>
+
+        <div class="facade__sash facade__sash--scheme" data-rec="U-R003">
+          <div class="hero-scheme">
+            <WindowScheme leaders class="scheme--wide" label="Схема віконної стулки: петлі, склопакет, ручка і запірні цапфи, які ремонтує майстер" />
+            <WindowScheme class="scheme--compact" label="Схема віконної стулки: петлі, склопакет, ручка і запірні цапфи, які ремонтує майстер" />
+            <ul class="callouts">
+              {left.map((c, i) => (
+                <li class={`callout-slot callout-slot--left callout-slot--r${i + 1}`} style={`--y: ${(c.y / 520) * 100}%`}>
+                  <a class="callout" href={`#${c.target}`} data-target={c.part}>
+                    <span class="callout__name">{c.label}</span>
+                    <span class="callout__price price">{c.price}</span>
+                  </a>
+                </li>
+              ))}
+              {right.map((c, i) => (
+                <li class={`callout-slot callout-slot--right callout-slot--r${i + 1}`} style={`--y: ${(c.y / 520) * 100}%`}>
+                  <a class="callout" href={`#${c.target}`} data-target={c.part}>
+                    <span class="callout__name">{c.label}</span>
+                    <span class="callout__price price">{c.price}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-5) var(--space-8); }
+  .facade {
+    background: var(--color-surface);
+    border: var(--profile) solid var(--color-line);
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0 var(--space-1) var(--color-surface), inset 0 0 0 calc(var(--space-1) + var(--profile)) var(--color-line);
+  }
+  .facade__transom { padding: var(--space-6) var(--space-5) var(--space-5); border-bottom: var(--profile) solid var(--color-line); }
+  .facade__transom h1 { max-width: 22ch; text-wrap: balance; }
+  .facade__sashes { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .facade__sash { min-width: 0; }
+  .facade__sash--offer { display: grid; gap: var(--space-5); align-content: start; }
+
+  .offer { font-weight: var(--fw-medium); line-height: 1.6; }
+  .offer__price { display: inline-block; margin-block: var(--space-1); font-size: var(--fs-2); line-height: var(--lh-tight); }
+  .offer__note { font-weight: var(--fw-text); }
+  .offer__note { color: var(--color-text-muted); }
+
+  .actions { display: grid; gap: var(--space-3); }
+  .actions__call { width: 100%; }
+  .actions__msg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); }
+  .actions__hint { font-size: var(--fs-6); color: var(--color-text-muted); }
+  .nowrap { white-space: nowrap; }
+
+  .terms { display: grid; gap: var(--space-2); font-weight: var(--fw-medium); }
+  .terms li { display: flex; align-items: center; gap: var(--space-3); }
+  .terms li::before { content: ""; width: var(--space-3); height: var(--space-3); flex: none; background: var(--color-text); }
+
+  /* scheme with priced callouts */
+  .facade__sash--scheme { border-top: var(--profile) solid var(--color-line); }
+  .hero-scheme { position: relative; }
+  .callout {
+    display: grid; gap: var(--space-1); align-content: center;
+    text-decoration: none; border-radius: var(--radius);
+    transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .callout:active { transform: translateY(1px); }
+  .callout__name { font-size: var(--fs-6); font-weight: var(--fw-medium); line-height: 1.3; }
+  .callout__price { font-size: var(--fs-5); }
+
+  /* light the part a callout names */
+  .hero-scheme:has([data-target="petli"]:is(:hover, :focus-visible)) :global([data-part="petli"] .hl),
+  .hero-scheme:has([data-target="sklo"]:is(:hover, :focus-visible)) :global([data-part="sklo"] .hl),
+  .hero-scheme:has([data-target="ruchka"]:is(:hover, :focus-visible)) :global([data-part="ruchka"] .hl),
+  .hero-scheme:has([data-target="zapir"]:is(:hover, :focus-visible)) :global([data-part="zapir"] .hl) { opacity: 1; }
+
+  /* phones: one sash; price, call, the compact scheme with its four callouts, then messengers and terms */
+  @media (max-width: 639px) {
+    .facade__sashes { gap: var(--space-4); padding: var(--space-5); }
+    .facade__sash, .actions { display: contents; }
+    .offer { order: 1; }
+    .actions__call { order: 2; }
+    .hero-scheme { order: 3; }
+    .actions__msg { order: 4; }
+    .actions__hint { order: 5; }
+    .terms { order: 6; }
+    .hero-scheme {
+      display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1fr); grid-template-rows: auto auto;
+      column-gap: var(--space-2); align-items: center;
+    }
+    .hero-scheme :global(.scheme--wide) { display: none; }
+    .hero-scheme :global(.scheme--compact) { grid-column: 2; grid-row: 1 / span 2; }
+    .callouts { display: contents; }
+    .callout-slot--left { grid-column: 1; }
+    .callout-slot--right { grid-column: 3; }
+    .callout-slot--r1 { grid-row: 1; }
+    .callout-slot--r2 { grid-row: 2; }
+    .callout { min-height: var(--control-h); padding: var(--space-1) var(--space-2); border: 0; }
+    .callout-slot--left .callout { text-align: right; border-right: var(--profile) solid var(--color-line); }
+    .callout-slot--right .callout { border-left: var(--profile) solid var(--color-line); }
+    .callout:hover { border-color: var(--color-text); }
+    .callout__name { font-size: var(--fs-6); }
+    .callout__price { font-size: var(--fs-6); }
+  }
+  @media (max-width: 399px) {
+    .facade__transom { padding: var(--space-5) var(--space-4) var(--space-4); }
+    .facade__sashes { padding: var(--space-4); }
+    .hero-scheme { grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr); }
+  }
+  @media (max-width: 359px) {
+    .actions__num { display: none; }
+  }
+  @media (min-width: 640px) {
+    .facade__sash { padding: var(--space-5); }
+    .hero-scheme :global(.scheme--compact) { display: none; }
+    .hero-scheme :global(.scheme__build) { animation: assemble 400ms var(--ease-out) backwards; }
+    .callouts { display: block; }
+    .callout-slot { position: absolute; top: var(--y); width: 21%; transform: translateY(-50%); }
+    .callout-slot--left { right: 79%; }
+    .callout-slot--right { left: 79%; }
+    .callout { padding: var(--space-2) var(--space-3); border: var(--profile) solid var(--color-line); background: var(--color-surface); }
+    .callout:hover { border-color: var(--color-text); }
+    .callout-slot--left .callout:hover, .callout-slot--left .callout:focus-visible { transform: translateX(calc(-1 * var(--space-1))); }
+    .callout-slot--right .callout:hover, .callout-slot--right .callout:focus-visible { transform: translateX(var(--space-1)); }
+    .actions__call { width: auto; justify-self: start; }
+    .actions__msg { display: flex; flex-wrap: wrap; }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-block: var(--space-5) var(--space-8); }
+    .facade__transom h1 { max-width: 24ch; }
+    .hero-scheme :global(.scheme__build) { animation-duration: 600ms; }
+    .facade__transom { padding: var(--space-6) var(--space-7) var(--space-5); }
+    .facade__sashes { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .facade__sash { padding: var(--space-6) var(--space-7); }
+    .facade__sash--offer { padding-right: var(--space-6); align-content: center; }
+    .facade__sash--scheme { border-top: 0; border-left: var(--profile) solid var(--color-line); padding: var(--space-5) var(--space-5); display: grid; align-items: center; }
+  }
+  @keyframes assemble {
+    from { clip-path: inset(0 100% 0 0) view-box; }
+    to { clip-path: inset(0 0 0 0) view-box; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scheme :global(.scheme__build) { animation: none; }
+    .callout, .callout:hover, .callout:focus-visible, .callout:active { transition: none; transform: none; }
+  }
+</style>

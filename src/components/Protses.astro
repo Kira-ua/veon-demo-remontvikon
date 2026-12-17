@@ -1,0 +1,41 @@
+---
+import { steps } from "../data/site";
+---
+<section id="yak-pratsyuyemo" class="section section--tint protses" data-rec="U-R010" aria-labelledby="protses-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="protses-title">Від дзвінка до прийнятої роботи</h2>
+    </div>
+    <ol class="line">
+      {steps.map((s) => (
+        <li class:list={["line__step", { "line__step--key": s.key }]}>
+          <span class="line__node" aria-hidden="true"></span>
+          <h3 class="line__title">{s.title}</h3>
+          <p class="line__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .line { display: grid; position: relative; }
+  .line__step { position: relative; display: grid; gap: var(--space-2); padding: 0 0 var(--space-6) var(--space-7); }
+  .line__step::before { content: ""; position: absolute; left: calc(var(--space-3) - 1px); top: var(--space-5); bottom: 0; width: 2px; background: var(--color-line); }
+  .line__step:last-child::before { display: none; }
+  .line__node { position: absolute; left: 0; top: var(--space-1); width: var(--space-5); height: var(--space-5); background: var(--color-surface); border: var(--profile) solid var(--color-text); border-radius: var(--radius); }
+  .line__title { font-size: var(--fs-4); }
+  .line__text { color: var(--color-text-muted); max-width: 34ch; }
+  .line__step--key .line__node { background: var(--color-accent); }
+  .line__step--key .line__title { font-size: var(--fs-3); }
+  .line__step--key::before { background: var(--color-text); }
+
+  @media (min-width: 1024px) {
+    .line { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--space-5); }
+    .line__step { padding: var(--space-7) 0 0; align-content: start; }
+    .line__step::before { left: var(--space-5); right: calc(-1 * var(--space-5)); top: calc(var(--space-3) - 1px); bottom: auto; width: auto; height: 2px; }
+    .line__step:last-child::before { display: none; }
+    .line__step--key::before { height: var(--space-1); background: var(--color-accent); top: calc(var(--space-3) - var(--space-1) / 2); }
+    .line__step--key { padding-top: var(--space-7); }
+  }
+</style>

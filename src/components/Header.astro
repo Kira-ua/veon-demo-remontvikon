@@ -1,0 +1,135 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, futureNote } from "../data/site";
+
+const nav = [
+  { href: "#problemy", label: "Що сталося?" },
+  { href: "#tsiny", label: "Ціни" },
+  { href: "#poslugy", label: "Послуги" },
+  { href: "#yak-pratsyuyemo", label: "Як працюємо" },
+  { href: "#kontakty", label: "Контакти" },
+];
+---
+<header class="site-header" data-rec="U-R004,U-R005">
+  <div class="container site-header__row">
+    <a class="site-header__logo" href="#top" aria-label="Remont Vikon, на початок сторінки">
+      <Logo />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={contacts.phoneHref}>{contacts.phoneDisplay}</a>
+      <a class="btn btn--primary site-header__cta" href={contacts.phoneHref}>
+        <Icon name="phone" /><span class="site-header__cta-full">Викликати майстра</span><span class="site-header__cta-short">Подзвонити</span>
+      </a>
+      <div class="lang" aria-label="Мова сайту" role="group">
+        <span class="lang__current" aria-current="true">UA</span>
+        <FutureLink note={futureNote} class="lang__ru">RU</FutureLink>
+      </div>
+
+      <details class="menu">
+        <summary class="btn menu__toggle" aria-label="Меню"><Icon name="menu" class="menu__icon-open" /><Icon name="close" class="menu__icon-close" /><span>Меню</span></summary>
+        <nav class="menu__panel" aria-label="Меню">
+          <ul>
+            {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          </ul>
+          <p class="menu__hours">{contacts.hours}</p>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Close the mobile menu after an anchor is chosen.
+  const menu = document.querySelector<HTMLDetailsElement>(".menu");
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu?.open) { menu.open = false; menu.querySelector("summary")?.focus(); } });
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: var(--z-header);
+    background: var(--color-bg);
+    border-bottom: var(--profile) solid var(--color-line);
+  }
+  .site-header__row { display: flex; align-items: center; gap: var(--space-5); min-height: var(--header-h); }
+  .site-header__logo { flex: none; display: inline-flex; color: var(--color-text); padding-block: var(--space-2); }
+  .site-header__logo :global(.logo) { height: 2.125rem; }
+
+  .site-nav { display: none; margin-inline: auto; }
+  .site-nav ul { display: flex; gap: var(--space-5); }
+  .site-nav a, .menu__panel a {
+    font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap;
+    background: linear-gradient(var(--color-text), var(--color-text)) no-repeat left bottom / 100% 0;
+    padding-block: var(--space-2);
+  }
+  .site-nav a:hover { background-size: 100% 2px; }
+  .site-nav a:active { color: var(--color-text-muted); }
+
+  .site-header__actions { display: flex; align-items: center; gap: var(--space-4); margin-left: auto; }
+  .site-header__phone { display: none; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
+  .site-header__phone:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .site-header__cta { min-height: var(--control-h); padding-inline: var(--space-4); }
+  .site-header__cta-full { display: none; }
+
+  .lang { display: none; align-items: center; gap: var(--space-2); font-size: var(--fs-6); font-weight: var(--fw-strong); }
+  .lang__current { padding: var(--space-1) var(--space-2); border: var(--profile) solid var(--color-text); border-radius: var(--radius); }
+  .lang :global(.future-link__note) { left: auto; right: 0; }
+
+  .menu { position: relative; }
+  .menu__toggle { list-style: none; min-height: var(--control-h); padding-inline: var(--space-3); }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu :global(.menu__icon-close) { display: none; }
+  .menu[open] :global(.menu__icon-close) { display: block; }
+  .menu[open] :global(.menu__icon-open) { display: none; }
+  .menu__panel {
+    position: fixed; right: var(--space-4); left: var(--space-4); top: calc(var(--header-h) + var(--space-2));
+    max-width: 22rem; margin-left: auto;
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-surface); border: var(--profile) solid var(--color-line); border-radius: var(--radius);
+  }
+  .menu:not([open]) .menu__panel { display: none; }
+  .menu__panel ul { display: grid; }
+  .menu__panel a { display: flex; align-items: center; min-height: var(--control-h); font-size: var(--fs-4); }
+  .menu__panel a:hover { background-size: 100% 2px; }
+  .menu__hours { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-line); color: var(--color-text-muted); font-size: var(--fs-6); }
+
+  @media (max-width: 379px) {
+    .site-header__row { gap: var(--space-3); }
+    .site-header__actions { gap: var(--space-2); }
+    .site-header__logo :global(.logo) { height: 1.75rem; }
+  }
+  @media (max-width: 479px) {
+    .site-header__row { gap: var(--space-3); }
+    .site-header__actions { gap: var(--space-2); }
+    .site-header__cta { padding-inline: var(--space-3); }
+  }
+  @media (max-width: 359px) {
+    .site-header__cta-short { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (max-width: 429px) {
+    .menu__toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (min-width: 768px) {
+    .site-header__phone { display: inline; }
+  }
+  @media (min-width: 1100px) {
+    .site-nav { display: block; }
+    .menu { display: none; }
+    .lang { display: inline-flex; }
+    .site-header__cta-full { display: inline; }
+    .site-header__cta-short { display: none; }
+  }
+  @media (min-width: 1100px) and (max-width: 1279px) {
+    .site-header__phone { display: none; }
+    .site-nav ul { gap: var(--space-4); }
+  }
+</style>

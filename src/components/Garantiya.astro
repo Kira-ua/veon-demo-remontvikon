@@ -1,0 +1,49 @@
+---
+import { contacts } from "../data/site";
+---
+<section id="garantiya" class="section garantiya" data-rec="U-R007" aria-labelledby="garantiya-title">
+  <div class="container garantiya__grid">
+    <div class="garantiya__main">
+      <h2 id="garantiya-title">Гарантія до 2 років і без передоплат</h2>
+      <p class="garantiya__figure"><span class="garantiya__num">до 2 років</span><span class="garantiya__what">гарантії на матеріали й роботу</span></p>
+    </div>
+    <dl class="terms-list">
+      <div class="terms-list__row">
+        <dt>Без передоплат</dt>
+        <dd>Ремонтуємо без попередньої оплати.</dd>
+      </div>
+      <div class="terms-list__row">
+        <dt>Прибираємо після себе</dt>
+        <dd>Після робіт прибираємо і вивозимо сміття.</dd>
+      </div>
+      <div class="terms-list__row">
+        <dt>Юрособам за договором</dt>
+        <dd>Укладаємо контракт і надаємо звітні документи.</dd>
+      </div>
+      <div class="terms-list__row">
+        <dt>Офіс у Києві</dt>
+        <dd>{contacts.address}, {contacts.addressExtra}.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .garantiya__grid { display: grid; gap: var(--space-7); }
+  .garantiya__main { display: grid; gap: var(--space-5); align-content: start; }
+  .garantiya__figure { display: grid; gap: var(--space-2); }
+  .garantiya__num {
+    font-family: var(--font-display); font-weight: var(--fw-display-bold); font-size: var(--fs-hero-figure);
+    line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word; min-width: 0;
+  }
+  .garantiya__what { font-size: var(--fs-4); font-weight: var(--fw-medium); max-width: 24ch; }
+  .terms-list { display: grid; border-top: var(--profile) solid var(--color-text); }
+  .terms-list__row { display: grid; gap: var(--space-1); padding-block: var(--space-5); border-bottom: 1px solid var(--color-line); }
+  .terms-list dt { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-3); line-height: var(--lh-tight); }
+  .terms-list dd { margin: 0; color: var(--color-text-muted); }
+  @media (min-width: 1024px) {
+    .garantiya__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-9); align-items: start; }
+    .terms-list__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: baseline; }
+  }
+</style>

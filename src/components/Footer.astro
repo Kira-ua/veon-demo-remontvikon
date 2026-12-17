@@ -1,0 +1,46 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, futureNote } from "../data/site";
+const future = ["Послуги", "Повний прайс", "Наші роботи", "Про компанію", "Поради", "Компенсація «Дія»", "Політика конфіденційності"];
+---
+<footer class="site-footer on-ink">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="#top" aria-label="Remont Vikon, на початок сторінки"><Logo /></a>
+      <p class="site-footer__line">Ремонт і обслуговування вікон та дверей ПВХ у Києві та області.</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Розділи сайту">
+      <ul>
+        {future.map((label) => <li><FutureLink note={futureNote}>{label}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <div class="site-footer__contact">
+      <a href={contacts.phoneHref}>{contacts.phoneDisplay}</a>
+      <a href={contacts.emailHref}>{contacts.email}</a>
+    </div>
+    <p class="site-footer__copy">© Remont Vikon</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-ink-block); color: var(--color-ink-text); border-top: 1px solid var(--color-ink-muted); padding-block: var(--space-8) var(--space-7); }
+  .site-footer__grid { display: grid; gap: var(--space-6); }
+  .site-footer__logo { display: inline-flex; color: var(--color-ink-text); }
+  .site-footer__brand { display: grid; gap: var(--space-4); align-content: start; }
+  .site-footer__line { color: var(--color-ink-muted); max-width: 32ch; }
+  .site-footer__nav ul { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+  .site-footer__nav :global(.future-link) { min-height: var(--space-6); color: var(--color-ink-text); text-decoration-color: var(--color-ink-muted); }
+  .site-footer__contact { display: grid; gap: var(--space-2); align-content: start; }
+  .site-footer__contact a { font-weight: var(--fw-strong); text-underline-offset: 0.25em; justify-self: start; min-height: var(--space-6); display: inline-flex; align-items: center; }
+  .site-footer__contact a:hover { color: var(--color-accent); }
+  .site-footer__contact a:active { color: var(--color-ink-muted); }
+  .site-footer__copy { color: var(--color-ink-muted); font-size: var(--fs-6); }
+  @media (max-width: 767px) {
+    .site-footer { padding-bottom: calc(var(--bar-h) + var(--space-6)); }
+  }
+  @media (min-width: 1024px) {
+    .site-footer__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); column-gap: var(--space-7); }
+    .site-footer__copy { grid-column: 1 / -1; padding-top: var(--space-5); border-top: 1px solid var(--color-ink-muted); }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { services, futureNote } from "../data/site";
+---
+<section id="poslugy" class="section poslugy" data-rec="U-R004,SEO-R002" aria-labelledby="poslugy-title">
+  <div class="container">
+    <div class="poslugy__head">
+      <h2 id="poslugy-title">Що ремонтуємо</h2>
+      <p class="poslugy__lead">Вікна і двері ПВХ у Києві та Київській області. Ціни на роботи зібрані <a href="#tsiny">у прайсі</a>.</p>
+    </div>
+    <ul class="index">
+      {services.map((s) => (
+        <li class="index__row">
+          <h3 class="index__name"><FutureLink note={futureNote}>{s.name}</FutureLink></h3>
+          <p class="index__works">{s.works}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .poslugy__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
+  .poslugy__lead { color: var(--color-text-muted); max-width: 40ch; font-size: var(--fs-4); }
+  .index { display: grid; grid-template-columns: minmax(0, 1fr); border-top: var(--profile) solid var(--color-text); }
+  .index__row {
+    display: grid; gap: var(--space-1);
+    padding-block: var(--space-5); border-bottom: 1px solid var(--color-line);
+  }
+  .index__name { font-size: var(--fs-4); font-weight: var(--fw-display); min-width: 0; }
+  .index__name :global(.future-link) { text-decoration-color: var(--color-line); }
+  .index__name :global(.future-link:hover) { text-decoration-color: var(--color-text); }
+  .index__works { color: var(--color-text-muted); }
+  .poslugy__lead a { font-weight: var(--fw-strong); text-underline-offset: 0.25em; }
+  .poslugy__lead a:hover { color: var(--color-text); }
+  .poslugy__lead a:active { color: var(--color-text-muted); }
+  @media (min-width: 1024px) {
+    .poslugy__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--space-7); }
+    .poslugy__lead { justify-self: end; }
+    .index { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-9); }
+    .index__name { font-size: var(--fs-3); }
+  }
+</style>

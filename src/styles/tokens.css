@@ -1,0 +1,82 @@
+/* Hallmark · shape: map-diagram (a window schematic organises the page) · genre: editorial · theme: custom · job: book · idea: "Вікно, розібране на деталі: відвідувач показує, де болить, і бачить роботу та ціну" · vibe: "інженерно, чесно, світло, по-сервісному"
+ * paper: #F2F3F1 · accent: #FFD52E · display: Geologica · body: Golos Text · hero: фасад вікна, H1 у фрамузі, ціна і дзвінок у лівій стулці, схема з виносками-цінами у правій · nav: light sticky bar, logo left, five anchors, phone and call button right; mobile: call button, menu disclosure, bottom channel bar · footer: graphite band, logo, contacts, future sections, no giant wordmark · imagery: none (SVG schematic of a window, the client logo) · signature: схема стулки, де деталь загоряється жовтим разом із ціною
+ * axes: light/geometric-sans/chromatic-yellow · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, many small priced rows; set prices as a ledger table with tabular figures and kept the word budget per screen */
+/* Hallmark · waive 7b · surface token #FFFFFF is the glass pane inside the profile frame · the white pane inside the grey window profile is the concept's surface, paper stays #F2F3F1 */
+/* Hallmark · answered F4 · Telegram and Viber are outlined buttons on the white pane, only the call button is filled yellow */
+/* Hallmark · answered F19 · Golos Text 400/500/600 for text and Geologica 600/700 for heads, the weights concept.md fixes */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour */
+  --color-bg: #F2F3F1;
+  --color-surface: #FFFFFF;
+  --color-text: #1B1E22;
+  --color-text-muted: #5A6068;
+  --color-line: #7A8088;
+  --color-accent: #FFD52E;
+  --color-accent-ink: #1B1E22;
+  --color-ink-block: #1B1E22;
+  --color-ink-text: #F2F3F1;
+  --color-ink-muted: #AEB4BB;
+  --color-focus: #1B1E22;
+  --color-focus-on-ink: #FFD52E;
+
+  /* type */
+  --font-display: "Geologica Variable", "Geologica", "Arial", sans-serif;
+  --font-body: "Golos Text Variable", "Golos Text", "Arial", sans-serif;
+  --fs-1: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);   /* 34 → 52 */
+  --fs-2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);     /* 28 → 40 */
+  --fs-3: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);  /* 22 → 26 */
+  --fs-4: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);  /* 18 → 20 */
+  --fs-5: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);   /* 16 → 17 */
+  --fs-6: 0.875rem;                                    /* 14 */
+  --fs-hero-figure: clamp(4rem, 2.4rem + 6.5vw, 8.5rem);
+  --fs-phone: clamp(2rem, 1.2rem + 3.4vw, 3.25rem);
+  --lh-tight: 1.1;
+  --lh-text: 1.55;
+  --fw-text: 400;
+  --fw-medium: 500;
+  --fw-strong: 600;
+  --fw-display: 600;
+  --fw-display-bold: 700;
+
+  /* space (8px rhythm) */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --space: var(--space-4);
+  --section-y: clamp(var(--space-8), 2rem + 6vw, var(--space-10));
+  --section-y-tint: clamp(var(--space-7), 2rem + 3vw, var(--space-9));
+
+  /* shape */
+  --radius: 2px;
+  --profile: 2px;
+  --control-h: 3rem;      /* 48 */
+  --control-h-lg: 3.25rem;/* 52 */
+  --container: 1200px;
+  --header-h: 4.5rem;     /* 72 */
+  --bar-h: 4rem;          /* mobile bottom bar */
+  --z-header: 50;
+  --z-bar: 40;
+  --z-tip: 60;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+  --dur-mid: 250ms;
+  --dur-row: 300ms;
+}
+@media (max-width: 1099px) {
+  :root { --header-h: 3.5rem; }
+}
+@media (max-width: 767px) {
+  :root { --space: var(--space-4); }
+}

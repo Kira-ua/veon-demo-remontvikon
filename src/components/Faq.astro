@@ -1,0 +1,46 @@
+---
+import { faq } from "../data/site";
+---
+<section id="faq" class="section section--tint faq" data-rec="SEO-R002" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    <div class="faq__head">
+      <h2 id="faq-title">Поширені запитання</h2>
+      <p class="faq__lead">Що можна перевірити самому, поки майстер у дорозі.</p>
+    </div>
+    <div class="faq__list">
+      {faq.map((item) => (
+        <details class="qa">
+          <summary class="qa__q"><h3>{item.q}</h3><span class="qa__mark" aria-hidden="true"></span></summary>
+          <p class="qa__a">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid { display: grid; gap: var(--space-6); }
+  .faq__head { display: grid; gap: var(--space-4); align-content: start; }
+  .faq__lead { color: var(--color-text-muted); max-width: 32ch; font-size: var(--fs-4); }
+  .faq__list { border-top: var(--profile) solid var(--color-text); }
+  .qa { border-bottom: 1px solid var(--color-line); }
+  .qa__q {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-5);
+    min-height: var(--space-8); padding-block: var(--space-4); cursor: pointer; list-style: none;
+  }
+  .qa__q::-webkit-details-marker { display: none; }
+  .qa__q h3 { font-size: var(--fs-4); }
+  .qa__q:hover h3 { text-decoration: underline; text-underline-offset: 0.25em; }
+  .qa__q:active h3 { color: var(--color-text-muted); }
+  .qa__mark { position: relative; width: var(--space-4); height: var(--space-4); flex: none; }
+  .qa__mark::before, .qa__mark::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: var(--color-text); transition: transform var(--dur-fast) var(--ease-out); }
+  .qa__mark::after { transform: rotate(90deg); }
+  .qa[open] .qa__mark::after { transform: rotate(0deg); }
+  .qa__a { padding-bottom: var(--space-5); max-width: 62ch; color: var(--color-text-muted); }
+  @media (min-width: 1024px) {
+    .faq__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-9); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qa__mark::before, .qa__mark::after { transition: none; }
+  }
+</style>

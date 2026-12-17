@@ -1,0 +1,31 @@
+---
+// Phones only: one bar with the three real channels, labelled. Body keeps room for it (footer padding).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<nav class="bar" aria-label="Зв'язок з майстром" data-rec="U-R005,G-R004">
+  <a class="bar__item bar__item--call" href={contacts.phoneHref}><Icon name="phone" /><span>Подзвонити</span></a>
+  <a class="bar__item" href={contacts.telegram} rel="noopener"><Icon name="telegram" /><span>Telegram</span></a>
+  <a class="bar__item" href={contacts.viber}><Icon name="viber" /><span>Viber</span></a>
+</nav>
+
+<style>
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-bar);
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    min-height: var(--bar-h); padding-bottom: env(safe-area-inset-bottom);
+    background: var(--color-bg); border-top: var(--profile) solid var(--color-line);
+  }
+  .bar__item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+    min-height: var(--bar-h); font-size: var(--fs-6); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap;
+  }
+  .bar__item + .bar__item { border-left: 1px solid var(--color-line); }
+  .bar__item:active { background: var(--color-surface); }
+  .bar__item--call { background: var(--color-accent); color: var(--color-accent-ink); }
+  .bar__item--call:active { background: var(--color-accent); color: var(--color-text-muted); }
+  .bar__item:focus-visible { outline-offset: -3px; }
+  @media (min-width: 768px) {
+    .bar { display: none; }
+  }
+</style>

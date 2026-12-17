@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Problemy from "../components/Problemy.astro";
+import Tsiny from "../components/Tsiny.astro";
+import Poslugy from "../components/Poslugy.astro";
+import Protses from "../components/Protses.astro";
+import Garantiya from "../components/Garantiya.astro";
+import Faq from "../components/Faq.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { contacts, faq } from "../data/site";
+
+const title = "Ремонт пластикових вікон і дверей у Києві | Remont Vikon";
+const description = "Ремонт, регулювання і заміна фурнітури вікон та дверей ПВХ у Києві. Виїзд і діагностика від 500 грн, ціна до початку робіт, гарантія до 2 років.";
+
+// SEO-R003: LocalBusiness with contacts, hours, area served and price range; FAQPage for the four questions. No ratings (there are none).
+const business = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Remont Vikon",
+  description,
+  telephone: "+380682253232",
+  email: contacts.email,
+  priceRange: "від 80 грн",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Гетьмана Павла Полуботка, 52, БЦ «Беарс», оф. 105",
+    addressLocality: "Київ",
+    addressCountry: "UA",
+  },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "08:00",
+    closes: "19:00",
+  }],
+  areaServed: [
+    { "@type": "City", name: "Київ" },
+    { "@type": "AdministrativeArea", name: "Київська область" },
+  ],
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<Base lang="uk" title={title} description={description} rec="SEO-R001">
+  <Fragment slot="head">
+    <script type="application/ld+json" data-rec="SEO-R003" set:html={JSON.stringify(business)} />
+    <script type="application/ld+json" data-rec="SEO-R003" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Problemy />
+  <Tsiny />
+  <Poslugy />
+  <Protses />
+  <Garantiya />
+  <Faq />
+  <Kontakty />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>
