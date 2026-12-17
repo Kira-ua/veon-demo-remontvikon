@@ -22,7 +22,7 @@ const { lang, title, description, canonical, rec } = Astro.props;
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="uk_UA" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <link rel="preload" href={geologicaCyr} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <style is:global>
